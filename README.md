@@ -1,16 +1,34 @@
-# React + Vite
+# Kritika Gahlot · NetSuite Developer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Live site: https://portfolio-two-xi-bn28t19mww.vercel.app**
 
-Currently, two official plugins are available:
+Personal portfolio of Kritika Gahlot, NetSuite Technical Consultant at AGSuite Technologies (Udaipur, India), building SuiteScript 2.x solutions: Suitelets, Map/Reduce jobs, RESTlets, User Event and Client scripts, SuiteQL reports and integrations.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What's inside
 
-## React Compiler
+- **3D background** built with Three.js: an ERP "core" with orbiting record nodes and data links that react to mouse and scroll
+- **3D skills sphere** you can drag to spin
+- **Code cube**: original SuiteScript samples (Map/Reduce, Suitelet, RESTlet, User Event) on the faces of a rotating 3D cube
+- **Tilt cards** for projects, experience, education and contact
+- Respects `prefers-reduced-motion`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech
 
-## Expanding the ESLint configuration
+React 18 · Vite 5 · Three.js · lucide-react · plain CSS
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run locally
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/
+```
+
+## Editing content
+
+All text (profile, skills, projects, experience, education, code samples) lives in [`src/data.js`](src/data.js).
+
+## Contact
+
+- LinkedIn: https://www.linkedin.com/in/kritikagahlot980/
+- GitHub: https://github.com/kritikagahlot5
