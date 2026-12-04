@@ -1,37 +1,55 @@
-import React from 'react';
-import { Mail, Phone, Linkedin, Github } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Github, Linkedin, Mail, Menu, X } from 'lucide-react';
+import { profile } from '../data';
 
-const Header = () => {
+const links = [
+  ['about', 'About'],
+  ['skills', 'Skills'],
+  ['projects', 'Projects'],
+  ['code', 'Code'],
+  ['experience', 'Experience'],
+  ['contact', 'Contact'],
+];
+
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.isIntersecting && setActive(e.target.id));
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach(([id]) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+
+    return () => { window.removeEventListener('scroll', onScroll); spy.disconnect(); };
+  }, []);
+
   return (
-    <header className="header glass-card" style={{
-      position: 'fixed', top: '20px', left: '50%', transform: 'translateX(-50%)',
-      width: '90%', maxWidth: '1000px', zIndex: 1000,
-      display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-      padding: '12px 32px'
-    }}>
-      <div className="logo" style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--primary)' }}>
-        Kritika Gahlot
-      </div>
-      <nav style={{ display: 'flex', gap: '32px', fontSize: '0.9rem', fontWeight: 500 }}>
-        <a href="#about" className="nav-link">About</a>
-        <a href="#experience" className="nav-link">Experience</a>
-        <a href="#projects" className="nav-link">Projects</a>
-        <a href="#skills" className="nav-link">Skills</a>
-        <a href="#education" className="nav-link">Education</a>
+    <header className={`header ${scrolled ? 'scrolled' : ''}`}>
+      <a href="#top" className="brand" aria-label="Kritika Gahlot, back to top">
+        <span className="brand-cube" aria-hidden="true"><i /><i /><i /><i /><i /><i /></span>
+        <span>kritika<b>.ns</b></span>
+      </a>
+
+      <nav className={`nav ${open ? 'open' : ''}`} aria-label="Main">
+        {links.map(([id, label]) => (
+          <a key={id} href={`#${id}`} className={active === id ? 'active' : ''} onClick={() => setOpen(false)}>{label}</a>
+        ))}
       </nav>
-      <div style={{ display: 'flex', gap: '16px' }}>
-        <a href="mailto:gahlotkritika59@gmail.com" title="Email"><Mail size={20} /></a>
-        <a href="https://www.linkedin.com/in/kritikagahlot980/" target="_blank" rel="noreferrer" title="LinkedIn"><Linkedin size={20} /></a>
-        <a href="https://github.com/kritikagahlot5" target="_blank" rel="noreferrer" title="GitHub"><Github size={20} /></a>
+
+      <div className="header-icons">
+        <a href={`mailto:${profile.email}`} title="Email"><Mail size={18} /></a>
+        <a href={profile.linkedin} target="_blank" rel="noreferrer" title="LinkedIn"><Linkedin size={18} /></a>
+        <a href={profile.github} target="_blank" rel="noreferrer" title="GitHub"><Github size={18} /></a>
+        <button className="menu-btn" onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
+          {open ? <X size={20} /> : <Menu size={20} />}
+        </button>
       </div>
-      <style>{`
-        .nav-link:hover { color: var(--primary); }
-        @media (max-width: 768px) {
-          nav { display: none !important; }
-        }
-      `}</style>
     </header>
   );
-};
-
-export default Header;
+}

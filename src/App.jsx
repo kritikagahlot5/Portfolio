@@ -1,56 +1,61 @@
-import React, { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
+
+// Three.js is large, so the 3D scene loads after the page content
+const Scene3D = lazy(() => import('./components/Scene3D'));
 import Header from './components/Header';
 import Hero from './components/Hero';
-import Experience from './components/Experience';
-import Projects from './components/Projects';
+import About from './components/About';
 import Skills from './components/Skills';
-import Education from './components/Education';
+import Projects from './components/Projects';
+import CodeCube from './components/CodeCube';
+import Experience from './components/Experience';
+import Contact from './components/Contact';
 import Footer from './components/Footer';
-import NeuralBackground from './components/NeuralBackground';
 
-function App() {
+export default function App() {
   useEffect(() => {
-    // Scroll progress handler
-    const handleScroll = () => {
-      const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
-      const scrollBar = document.getElementById('scroll-bar');
-      if (scrollBar) scrollBar.style.width = scrolled + '%';
+    // Scroll progress bar
+    const bar = document.getElementById('scroll-bar');
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
     };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
-    // Advanced reveal observer
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-        }
+    // Reveal elements as they scroll in (3D flip-up)
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-    // Global scroll listener
-    window.addEventListener('scroll', handleScroll);
-    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach((el) => observer.observe(el));
+    // Links like /#projects: jump to the section once React has rendered it
+    if (window.location.hash) {
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (target) requestAnimationFrame(() => target.scrollIntoView());
+    }
 
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      observer.disconnect();
-    };
+    return () => { window.removeEventListener('scroll', onScroll); io.disconnect(); };
   }, []);
 
   return (
-    <div className="App">
-      <NeuralBackground />
-      <div id="scroll-bar" className="scroll-progress"></div>
+    <>
+      <Suspense fallback={null}><Scene3D /></Suspense>
+      <div className="bg-glow" aria-hidden="true" />
+      <div id="scroll-bar" className="scroll-bar" />
       <Header />
       <main>
         <Hero />
-        <section className="reveal-left"><Experience /></section>
-        <section className="reveal-right"><Projects /></section>
-        <section className="reveal"><Skills /></section>
-        <section className="reveal-left"><Education /></section>
+        <About />
+        <Skills />
+        <Projects />
+        <CodeCube />
+        <Experience />
+        <Contact />
       </main>
       <Footer />
-    </div>
+    </>
   );
 }
-
-export default App;

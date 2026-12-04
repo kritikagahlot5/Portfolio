@@ -1,87 +1,68 @@
-import React, { useState, useEffect } from 'react';
-import { ChevronRight, Database, Brain, BarChart3, Github, Terminal } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowDown, Mail, Sparkles } from 'lucide-react';
+import { profile } from '../data';
+import { highlight } from '../highlight';
 
-const Hero = () => {
-    const [text, setText] = useState('');
-    const fullText = "AI/ML Engineer & Data Architect.";
-    
-    useEffect(() => {
-        let i = 0;
-        const timer = setInterval(() => {
-          setText(fullText.substring(0, i));
-          i++;
-          if (i > fullText.length) clearInterval(timer);
-        }, 50);
-        return () => clearInterval(timer);
-    }, []);
+const ROLES = ['Suitelets', 'Map/Reduce jobs', 'RESTlet integrations', 'User Event logic', 'SuiteQL reports'];
 
-    return (
-        <section id="about" className="reveal active" style={{
-            minHeight: '100vh', display: 'flex', flexDirection: 'column',
-            justifyContent: 'center', alignItems: 'center', textAlign: 'center',
-            paddingTop: '60px'
-        }}>
-            <div className="stagger-container" style={{ maxWidth: '1000px' }}>
-                <div style={{ 
-                    display: 'inline-flex', alignItems: 'center', gap: '10px', 
-                    padding: '10px 24px', borderRadius: '100px', 
-                    background: 'rgba(168, 85, 247, 0.08)', border: '1px solid var(--primary)',
-                    color: 'var(--primary)', fontSize: '0.85rem', fontWeight: 800, letterSpacing: '2px',
-                    marginBottom: '20px'
-                }}>
-                    <Terminal size={14} /> SYSTEM: NEURAL_ENGINE_ACTIVE
-                </div>
+const CARD_CODE = `define(['N/record'], (record) => {
+  const kritika = {
+    role: 'NetSuite Developer',
+    stack: ['SuiteScript 2.1', 'SuiteQL'],
+    ships: 'clean, governed code',
+    openToWork: true
+  };
+  return kritika;
+});`;
 
-                <div style={{ 
-                    fontSize: '1.25rem', fontWeight: 800, letterSpacing: '4px', 
-                    textTransform: 'uppercase', color: 'var(--text-main)', 
-                    marginBottom: '20px', opacity: 0.8 
-                }}>
-                    Kritika Gahlot
-                </div>
+export default function Hero() {
+  const [i, setI] = useState(0);
+  const [txt, setTxt] = useState('');
 
-                <h1 style={{ 
-                    fontSize: 'clamp(3.5rem, 12vw, 6.5rem)', lineHeight: 0.9, 
-                    fontWeight: 700, letterSpacing: '-0.06em', marginBottom: '40px',
-                    minHeight: '2.5em'
-                }}>
-                    Engineering <br/>
-                    <span className="text-gradient">{text}</span>
-                    <span style={{ color: 'var(--primary)', animation: 'blink 1.2s infinite' }}>_</span>
-                </h1>
+  // Typewriter cycling through script types
+  useEffect(() => {
+    const word = ROLES[i];
+    if (txt.length < word.length) {
+      const t = setTimeout(() => setTxt(word.slice(0, txt.length + 1)), 55);
+      return () => clearTimeout(t);
+    }
+    const t = setTimeout(() => { setTxt(''); setI((i + 1) % ROLES.length); }, 1800);
+    return () => clearTimeout(t);
+  }, [txt, i]);
 
-                <p style={{ 
-                    fontSize: 'clamp(1.1rem, 2.5vw, 1.45rem)', color: 'var(--text-muted)', 
-                    maxWidth: '850px', margin: '0 auto 64px auto', lineHeight: 1.8
-                }}>
-                    Developing <span style={{ color: '#fff' }}>intelligent production-grade systems</span> 
-                    that bridge the gap between abstract mathematical models and 
-                    <span style={{ color: 'var(--primary)', fontWeight: 700 }}> real-time business scalability.</span>
-                </p>
+  return (
+    <section className="hero" id="top">
+      <div className="hero-copy">
+        <p className="kicker"><Sparkles size={14} /> {profile.title} · {profile.company}</p>
+        <h1>
+          <span className="h1-line">Kritika</span>
+          <span className="h1-line outline">Gahlot</span>
+        </h1>
+        <p className="hero-role">
+          NetSuite developer building <span className="typed">{txt}</span><span className="caret">|</span>
+        </p>
+        <p className="hero-lead">
+          I turn manual NetSuite processes into reliable SuiteScript 2.x automation:
+          reports teams actually use, bulk jobs that respect governance, and
+          integrations that keep data in sync.
+        </p>
+        <div className="hero-cta">
+          <a className="btn-3d" href="#projects"><span>See my work</span></a>
+          <a className="btn-ghost" href="#contact"><Mail size={16} /> Hire me</a>
+        </div>
+      </div>
 
-                <div style={{ display: 'flex', gap: '24px', justifyContent: 'center', flexWrap: 'wrap' }}>
-                    <button className="btn-elite">
-                        Explore Models <Brain size={20} />
-                    </button>
-                    <a href="https://github.com/kritikagahlot5" target="_blank" rel="noreferrer" 
-                       className="card-elite"
-                       style={{ 
-                         padding: '16px 36px', borderRadius: '12px', background: 'rgba(255,255,255,0.02)',
-                         border: '1px solid var(--border)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '10px'
-                       }}>
-                        GitHub <Github size={20} />
-                    </a>
-                </div>
-            </div>
+      <div className="hero-card-wrap" aria-hidden="true">
+        <div className="float-card">
+          <div className="win-bar"><i /><i /><i /><span>kritika.js</span></div>
+          <pre><code>{highlight(CARD_CODE)}</code></pre>
+        </div>
+        <div className="float-chip chip-a">SuiteScript 2.1</div>
+        <div className="float-chip chip-b"><b /> Open to roles</div>
+        <div className="float-chip chip-c">governance ✓</div>
+      </div>
 
-            <style>{`
-                @keyframes blink {
-                    0%, 100% { opacity: 1; }
-                    50% { opacity: 0; }
-                }
-            `}</style>
-        </section>
-    );
-};
-
-export default Hero;
+      <a className="scroll-cue" href="#about" aria-label="Scroll to About"><ArrowDown size={18} /></a>
+    </section>
+  );
+}
